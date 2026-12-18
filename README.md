@@ -95,7 +95,7 @@ type: custom:cve-tracker-card
 # All optional:
 entity: sensor.cve_tracker_top_cves   # which tracker; defaults to the first one
 title: Security watch
-mode: top                             # top = tracker's ranking, latest = newest first
+mode: top                             # top, latest (newest first) or exploited (CISA KEV only)
 min_score: 9.0                        # only show CVEs at or above this CVSS score
 max_rows: 10                          # defaults to the tracker's top N
 show_stats: true                      # Matching / Known exploited / Highest CVSS tiles
@@ -103,6 +103,8 @@ show_description: false               # description under each product
 show_refresh: true                    # refresh button in the header
 wide_layout: true                     # extra columns when the card is wide
 ```
+
+In the visual editor, **Show** picks both the tracker and the view in one list ("Top CVEs", "Latest CVEs", "Known exploited CVEs"; prefixed with the tracker's name if you have more than one). It writes `entity` and `mode` in the YAML.
 
 ### Latest CVEs above a score
 
@@ -116,7 +118,7 @@ min_score: 9.0
 max_rows: 5
 ```
 
-`min_score` also works in `top` mode. The card can only narrow what the tracker found: a card `min_score` lower than the tracker's own minimum has no effect. The stat tiles always show the tracker's totals. The card draws from the tracker's top N plus its 50 newest matching CVEs (the sensor's `latest` attribute).
+`mode: exploited` lists only CVEs in CISA's Known Exploited catalog, in the tracker's ranking. `min_score` also works in `top` and `exploited` modes. The card can only narrow what the tracker found: a card `min_score` lower than the tracker's own minimum has no effect. The stat tiles always show the tracker's totals. The card draws from the tracker's top N plus its 50 newest matching CVEs (the sensor's `latest` attribute).
 
 ### Making the card wider
 
