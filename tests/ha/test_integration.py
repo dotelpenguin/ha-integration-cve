@@ -79,6 +79,8 @@ async def test_user_flow_creates_entry_and_entities(hass: HomeAssistant) -> None
     assert top.attributes["top_cve"] == "CVE-2026-1"
     assert top.attributes["known_exploited_count"] == 1
     assert len(top.attributes["cves"]) == 2
+    assert len(top.attributes["latest"]) == 2
+    assert top.attributes["top_n"] == 5
     assert hass.states.get("sensor.critical_cves_known_exploited_cves").state == "1"
     assert hass.states.get("sensor.critical_cves_highest_cvss_score").state == "9.8"
     assert hass.states.get("button.critical_cves_refresh_now") is not None

@@ -34,6 +34,9 @@ DEFAULT_TOP_N: Final = 10
 MIN_TOP_N: Final = 1
 MAX_TOP_N: Final = 50
 
+# Newest matching CVEs exposed for the card's "latest" mode.
+LATEST_POOL: Final = 50
+
 # Minimum CVSS base score (the "risk rating" filter).
 DEFAULT_MIN_SCORE: Final = 7.0
 

@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .api import CveItem, CveSnapshot
+from .const import LATEST_POOL
 from .coordinator import CveTrackerConfigEntry, CveTrackerCoordinator
 from .entity import CveTrackerEntity
 
@@ -51,7 +52,7 @@ class CveTopSensor(CveTrackerEntity, SensorEntity):
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = "CVEs"
     # Large lists: keep them on the live state, out of the recorder database.
-    _unrecorded_attributes = frozenset({"cves", "top_description"})
+    _unrecorded_attributes = frozenset({"cves", "latest", "top_description"})
 
     def __init__(self, coordinator: CveTrackerCoordinator) -> None:
         super().__init__(coordinator, "top_cves")
@@ -79,7 +80,11 @@ class CveTopSensor(CveTrackerEntity, SensorEntity):
             "keyword": flt.keyword,
             "sort_by": flt.sort_by,
             "fetched_at": data.fetched_at,
+            "top_n": self.coordinator.top_n,
             "cves": [c.as_dict() for c in top],
+            # Newest matching CVEs whatever the ranking, for the card's
+            # "latest" mode (which can filter further by score).
+            "latest": [c.as_dict() for c in data.latest(LATEST_POOL)],
         }
 
 

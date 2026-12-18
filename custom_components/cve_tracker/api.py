@@ -128,6 +128,10 @@ class CveSnapshot:
         """Top *n* CVEs in ranked order."""
         return self.cves[:n]
 
+    def latest(self, n: int) -> list[CveItem]:
+        """Newest *n* matching CVEs (publish or KEV-add date), whatever the ranking."""
+        return sorted(self.cves, key=_recency, reverse=True)[:n]
+
     @property
     def known_exploited(self) -> list[CveItem]:
         """Matching CVEs that are in CISA KEV, in ranked order."""
@@ -243,6 +247,11 @@ def parse_cve(raw: dict[str, Any]) -> CveItem | None:
     )
 
 
+def _recency(c: CveItem) -> str:
+    """Later of publish date and KEV-add date (ISO strings sort correctly)."""
+    return max(c.kev_added or "", c.published or "")
+
+
 def severities_for_min_score(min_score: float) -> list[str]:
     """Severity bands that contain at least one score >= *min_score*."""
     return [sev for sev, (_low, high) in SEVERITY_BANDS.items() if high >= min_score]
@@ -279,14 +288,11 @@ def rank_cves(items: Iterable[CveItem], flt: CveFilter) -> list[CveItem]:
         and (not keyword or _matches_keyword(c, keyword))
     ]
 
-    def recency(c: CveItem) -> str:
-        return max(c.kev_added or "", c.published or "")
-
     if flt.sort_by == SORT_NEWEST:
-        selected.sort(key=lambda c: (recency(c), c.score or 0.0), reverse=True)
+        selected.sort(key=lambda c: (_recency(c), c.score or 0.0), reverse=True)
     else:
         selected.sort(
-            key=lambda c: (c.known_exploited, c.score or 0.0, recency(c)), reverse=True
+            key=lambda c: (c.known_exploited, c.score or 0.0, _recency(c)), reverse=True
         )
     return selected
 

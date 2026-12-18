@@ -76,7 +76,7 @@ cves:                          # top N, ranked
     url: https://nvd.nist.gov/vuln/detail/CVE-2026-12345
 ```
 
-`cves` and `top_description` aren't written to the recorder database, to keep it small.
+The sensor also has `top_n` and `latest` (the 50 newest matching CVEs, same shape as `cves`, used by the card's latest mode). `cves`, `latest` and `top_description` aren't written to the recorder database, to keep it small.
 
 ## Install (HACS custom repository)
 
@@ -95,12 +95,28 @@ type: custom:cve-tracker-card
 # All optional:
 entity: sensor.cve_tracker_top_cves   # which tracker; defaults to the first one
 title: Security watch
+mode: top                             # top = tracker's ranking, latest = newest first
+min_score: 9.0                        # only show CVEs at or above this CVSS score
 max_rows: 10                          # defaults to the tracker's top N
 show_stats: true                      # Matching / Known exploited / Highest CVSS tiles
 show_description: false               # description under each product
 show_refresh: true                    # refresh button in the header
 wide_layout: true                     # extra columns when the card is wide
 ```
+
+### Latest CVEs above a score
+
+`mode: latest` lists the newest CVEs first (by publish date, or the date CISA added it to KEV if that's later), ignoring the tracker's ranking. Add `min_score` to only show ones at or above a CVSS score. For example, a "newest criticals" card next to your main one:
+
+```yaml
+type: custom:cve-tracker-card
+title: Newest critical CVEs
+mode: latest
+min_score: 9.0
+max_rows: 5
+```
+
+`min_score` also works in `top` mode. The card can only narrow what the tracker found: a card `min_score` lower than the tracker's own minimum has no effect. The stat tiles always show the tracker's totals. The card draws from the tracker's top N plus its 50 newest matching CVEs (the sensor's `latest` attribute).
 
 ### Making the card wider
 

@@ -140,6 +140,15 @@ def test_rank_risk() -> None:
     assert ranked[0].known_exploited
 
 
+def test_snapshot_latest() -> None:
+    from cve_standalone.api import CveSnapshot  # type: ignore[import-not-found]
+
+    ranked = rank_cves(_items(), CveFilter(min_score=7.0))
+    snap = CveSnapshot(cves=ranked, fetched_at="", window_start="", window_end="")
+    # Risk order is A, C, B; newest first is B (12-17), C (KEV 12-14), A (KEV 12-11).
+    assert [c.cve_id for c in snap.latest(2)] == ["CVE-B", "CVE-C"]
+
+
 def test_rank_newest_and_filters() -> None:
     assert [c.cve_id for c in rank_cves(_items(), CveFilter(min_score=7.0, sort_by="newest"))] == [
         "CVE-B", "CVE-C", "CVE-A",
