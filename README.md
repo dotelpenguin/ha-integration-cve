@@ -99,7 +99,16 @@ max_rows: 10                          # defaults to the tracker's top N
 show_stats: true                      # Matching / Known exploited / Highest CVSS tiles
 show_description: false               # description under each product
 show_refresh: true                    # refresh button in the header
+wide_layout: true                     # extra columns when the card is wide
 ```
+
+### Making the card wider
+
+The card fills the whole width of its section. In a **Sections** dashboard, make the section wider: edit the section → **Appearance** → **Width** (or set `column_span: 2`, `3` or `4` on the section in YAML; the view's `max_columns` caps it). In a **Panel** view the card takes the full page.
+
+With `wide_layout` on (the default), the table adds a **Description** column once the card is about 760 px wide, and a **Weakness** (CWE) column from about 1000 px. On narrow cards nothing changes.
+
+![CVE Tracker card in a wide section (example data)](docs/card-wide.png)
 
 ### Font sizes and colours
 
