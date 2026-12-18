@@ -1,0 +1,12 @@
+# CVE Tracker "Top CVEs" card
+# Dashboard → Edit → Add card → Manual → paste this.
+# Replace sensor.cve_tracker_top_cves with your entity id if you named the tracker differently.
+type: markdown
+content: |
+  {% set icon = {'CRITICAL': '🔴', 'HIGH': '🟠', 'MEDIUM': '🟡', 'LOW': '🟢'} %}
+  <table width="100%">
+  <tr><th></th><th align="left">CVE</th><th align="right">CVSS</th><th align="center">Exploited</th></tr>
+  {% for c in (state_attr('sensor.cve_tracker_top_cves', 'cves') or []) -%}
+  <tr><td align="center">{{ icon.get(c.severity, '⚪') }}</td><td><a href="{{ c.url }}"><font color="#29b6f6">{{ c.cve_id }}</font></a><br><font size="2">{{ (c.kev_name or c.description)[:90] }}</font></td><td align="right"><b>{{ c.score }}</b></td><td align="center">{{ '⚠️' if c.known_exploited else '' }}</td></tr>
+  {% endfor %}
+  </table>

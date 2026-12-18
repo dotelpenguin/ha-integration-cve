@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "top_cves": {
+        "default": "mdi:shield-bug"
+      },
+      "known_exploited": {
+        "default": "mdi:shield-alert"
+      },
+      "highest_score": {
+        "default": "mdi:gauge"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    }
+  }
+}

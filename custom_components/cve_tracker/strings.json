@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CVE Tracker",
+        "description": "Tracks the top recent and actively exploited CVEs from the NIST National Vulnerability Database, filtered by CVSS risk score. Setup tests that NVD can be reached.",
+        "data": {
+          "name": "Name",
+          "api_key": "NVD API key",
+          "top_n": "Number of CVEs to list",
+          "min_score": "Minimum CVSS score",
+          "lookback_days": "Look back",
+          "known_exploited_only": "Known exploited only",
+          "keyword": "Keyword filter",
+          "sort_by": "Rank by",
+          "scan_interval": "Refresh interval"
+        },
+        "data_description": {
+          "name": "Shown as the device name. Use different names if you add several trackers.",
+          "api_key": "Optional but recommended. A free key from nvd.nist.gov/developers/request-an-api-key makes refreshes much faster and avoids rate limits.",
+          "top_n": "How many of the highest-ranked CVEs to put in the sensor attributes (1 to 50).",
+          "min_score": "The risk rating: only CVEs with a CVSS base score at or above this are tracked. 7.0 = High and Critical, 9.0 = Critical only.",
+          "lookback_days": "Track CVEs published, or added to CISA's Known Exploited list, in the last this many days (1 to 30).",
+          "known_exploited_only": "Only track CVEs that CISA lists as actively exploited in the wild (KEV catalog).",
+          "keyword": "Optional. Only keep CVEs whose description mentions all of these words, e.g. a vendor or product such as \"fortinet\" or \"home assistant\".",
+          "sort_by": "Risk puts known-exploited CVEs first, then the highest score. Newest puts the most recently published or added first.",
+          "scan_interval": "How often to check NVD, in minutes (30 minutes to 24 hours)."
+        }
+      },
+      "reconfigure": {
+        "title": "Change NVD API key",
+        "description": "Leave empty to use NVD without a key.",
+        "data": {
+          "api_key": "NVD API key"
+        },
+        "data_description": {
+          "api_key": "Optional but recommended. A free key from nvd.nist.gov/developers/request-an-api-key makes refreshes much faster and avoids rate limits."
+        }
+      },
+      "reauth_confirm": {
+        "title": "NVD API key rejected",
+        "description": "NVD no longer accepts the stored API key. Enter a new one, or leave empty to use NVD without a key.",
+        "data": {
+          "api_key": "NVD API key"
+        },
+        "data_description": {
+          "api_key": "Optional but recommended. A free key from nvd.nist.gov/developers/request-an-api-key makes refreshes much faster and avoids rate limits."
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "NVD rejected the API key.",
+      "rate_limited": "NVD is rate-limiting requests from this host. Wait a minute and try again, or add an API key.",
+      "cannot_connect": "Could not connect to the NVD API.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "reconfigure_successful": "The API key was updated.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CVE Tracker options",
+        "data": {
+          "top_n": "Number of CVEs to list",
+          "min_score": "Minimum CVSS score",
+          "lookback_days": "Look back",
+          "known_exploited_only": "Known exploited only",
+          "keyword": "Keyword filter",
+          "sort_by": "Rank by",
+          "scan_interval": "Refresh interval"
+        },
+        "data_description": {
+          "top_n": "How many of the highest-ranked CVEs to put in the sensor attributes (1 to 50).",
+          "min_score": "The risk rating: only CVEs with a CVSS base score at or above this are tracked. 7.0 = High and Critical, 9.0 = Critical only.",
+          "lookback_days": "Track CVEs published, or added to CISA's Known Exploited list, in the last this many days (1 to 30).",
+          "known_exploited_only": "Only track CVEs that CISA lists as actively exploited in the wild (KEV catalog).",
+          "keyword": "Optional. Only keep CVEs whose description mentions all of these words, e.g. a vendor or product such as \"fortinet\" or \"home assistant\".",
+          "sort_by": "Risk puts known-exploited CVEs first, then the highest score. Newest puts the most recently published or added first.",
+          "scan_interval": "How often to check NVD, in minutes (30 minutes to 24 hours)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "sort_by": {
+      "options": {
+        "risk": "Risk (exploited first, then score)",
+        "newest": "Newest first"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "top_cves": {
+        "name": "Top CVEs"
+      },
+      "known_exploited": {
+        "name": "Known exploited CVEs"
+      },
+      "highest_score": {
+        "name": "Highest CVSS score"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}

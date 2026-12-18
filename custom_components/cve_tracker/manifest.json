@@ -1,0 +1,18 @@
+{
+  "domain": "cve_tracker",
+  "name": "CVE Tracker",
+  "codeowners": [
+    "@dotelpenguin"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/dotelpenguin/ha-integration-cve",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/dotelpenguin/ha-integration-cve/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
