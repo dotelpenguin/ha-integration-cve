@@ -101,6 +101,37 @@ show_description: false               # description under each product
 show_refresh: true                    # refresh button in the header
 ```
 
+### Font sizes and colours
+
+All optional; anything left out follows your Home Assistant theme. Sizes are pixels when you give a number, or any CSS size as text (`"1.2em"`, `"120%"`). Colours are any CSS colour (`"#c62828"`, `"rgb(30,30,30)"`, `red`, `"var(--primary-color)"`). Everything is also in the card's visual editor under **Font sizes** and **Colours**.
+
+```yaml
+type: custom:cve-tracker-card
+title: Security watch
+# Font sizes
+font_size: 17            # base size; everything else scales from it
+title_font_size: 24
+stat_font_size: 40       # the big numbers in the tiles
+table_font_size: 15
+# Colours
+background_color: "#1c1f26"
+text_color: "#e8eaed"
+secondary_text_color: "#9aa0a6"
+accent_color: "#4fc3f7"   # header icon and CVE links
+tile_color: "#262a33"     # stat tile background
+kev_color: "#ff5252"      # KEV badge and the Known exploited number
+divider_color: "#333842"
+# CVSS score pills (text colour on the pill is picked automatically)
+critical_color: "#ab47bc"
+high_color: "#ff7043"
+medium_color: "#ffee58"
+low_color: "#66bb6a"
+```
+
+![CVE Tracker card with custom fonts and colours (example data)](docs/card-custom-style.png)
+
+The card also exposes CSS variables (`--cvt-font-size`, `--cvt-title-size`, `--cvt-stat-size`, `--cvt-table-size`, `--cvt-bg`, `--cvt-text`, `--cvt-muted`, `--cvt-accent`, `--cvt-tile-bg`, `--cvt-kev`, `--cvt-divider`) so you can set them from a theme instead.
+
 ![CVE Tracker card (example data)](docs/card-preview.png)
 
 It shows three stat tiles, a ranked table (CVE with link to NVD, product, colour-coded CVSS score, KEV badge with the CISA due date on hover), the active filter and when the data was last fetched. Clicking a row opens the sensor's details; the header button runs **Refresh now**. If you've added several trackers, add one card per tracker with `entity:`.
